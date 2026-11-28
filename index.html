@@ -57,7 +57,7 @@ footer{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--blue);c
 footer a{background:var(--cream);color:var(--ink);padding:3px 14px;border:3px solid var(--ink);text-decoration:none}footer span:last-child{margin-left:auto}
 dialog{border:3px solid var(--ink);padding:0;background:var(--cream);box-shadow:8px 8px 0 var(--ink);width:min(92vw,400px);color:var(--ink)}
 dialog::backdrop{background:#13224f99}dialog .tb{padding:6px 10px}dialog .x{margin-left:auto;background:var(--cream);color:var(--ink);border:2px solid var(--ink);font:700 14px var(--px);cursor:pointer}
-dialog .bd{padding:22px;text-align:center}.ch{min-height:64px}#no{position:relative;transition:transform .15s}dialog small{display:block;margin-top:10px;font-size:14px}dialog p{font:700 19px var(--px);margin:0 0 16px}
+dialog .bd{padding:22px;text-align:center}.ch{min-height:64px}#no{position:relative;transition:transform .15s}dialog small{display:block;margin-top:10px;font-size:14px;line-height:1.8}dialog p{font:700 19px var(--px);margin:0 0 16px}
 @media(max-width:760px){.in{padding:6px 18px 26px}.hero{grid-template-columns:1fr}.sk div{grid-template-columns:1fr;gap:2px}.row .lk{margin-left:38px}.tb{flex-wrap:wrap}.tb nav{width:100%;margin:0;overflow-x:auto;white-space:nowrap;flex-wrap:nowrap;gap:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 .info .ph{display:block;width:180px;height:180px;object-fit:cover;margin:16px auto 0;border:3px solid var(--yel);box-shadow:4px 4px 0 var(--ink)}
@@ -89,12 +89,12 @@ html{-webkit-text-size-adjust:100%}body{padding-left:env(safe-area-inset-left);p
 <section id="experience"><h2>Experience</h2><div class="tl" id="ex"></div></section>
 <section id="education"><h2>Education</h2><div class="tl" id="ed"></div></section>
 <section id="wins"><h2>Wins &amp; Certificates</h2><ul class="wins" id="wn"></ul></section>
-<section id="contact" class="cta"><h2>Contact</h2><p>Open to internships and early-career roles in backend and ML. Press the button to get in touch.</p>
+<section id="contact" class="cta"><h2>Contact</h2><p>Press the button, or write to priyalshinkar23@gmail.com.</p>
 <button class="btn p" id="hb">Run hire.exe</button></section>
 </div></main>
 
 <dialog id="dl"><div class="tb"><span>hire.exe</span><button class="x" id="cx" aria-label="Close">X</button></div>
-<div class="bd"><p>Do you want to hire this person?</p><div class="ch"><a class="btn p" href="mailto:priyalshinkar23@gmail.com?subject=Hello%20Priyal">Yes</a><button class="btn" id="no" type="button">No</button></div><small>or find me on <a href="https://www.linkedin.com/in/priyal-shinkar23">LinkedIn →</a></small></div></dialog>
+<div class="bd"><p>Do you want to hire this person?</p><div class="ch"><a class="btn p" id="yes" href="mailto:priyalshinkar23@gmail.com?subject=Hello%20Priyal">Yes</a><button class="btn" id="no" type="button">No</button></div><small><span id="ok">Yes opens your mail app and copies my email address.</span><br>or find me on <a href="https://www.linkedin.com/in/priyal-shinkar23">LinkedIn →</a></small></div></dialog>
 
 <script>
 /* ===== EDIT ONLY THIS PART TO UPDATE THE SITE (newest first) ===== */
@@ -114,7 +114,7 @@ const EXPERIENCE=[
 {t:"QA Intern",o:"QA Mentor Testing Services",m:"Dec 2025 – Jan 2026 · remote",p:["Wrote test cases and scenarios, and documented defects through the bug lifecycle (functional, regression and UI testing)."]},
 {t:"Java Intern",o:"CrossAsyst Infotech",m:"Jun 2023 – Jul 2023 · remote",p:["Studied core Java and OOP concepts and used MySQL, Maven and Log4j2 during a one-month internship."]}];
 const EDU=[{t:"B.E. in Artificial Intelligence & Data Science",o:"Datta Meghe College of Engineering, Airoli",m:"Final year · expected Aug 2027"},{t:"Diploma in Information Technology",o:"Vidyalankar Polytechnic, Mumbai",m:"Sep 2021 – Jun 2024 · 88.81%"},{t:"Secondary School (CBSE)",o:"Bharati Vidyapeeth School, CBD Belapur",m:"Sep 2019 – Jun 2021 · 86.80%"}];
-const WINS=[["1st place, Rescue and Ship Challenge","Kendor Build Day, Nov 2026 · rank 1 of 45"],["Published paper, first author: AirSwipe","IJRPR Vol. 5, Issue 3, March 2024, pp. 225–231","https://ijrpr.com/uploads/V5ISSUE3/IJRPR23280.pdf"],["AWS Academy Graduate, Cloud Foundations","AWS Academy, Mar 2026"],["Data Visualisation: Empowering Business with Effective Insights","Tata, via Forage, May 2026"],["Quantitative Research Job Simulation","JPMorgan Chase & Co., via Forage, May 2026"]];
+const WINS=[["1st place, Rescue and Ship Challenge","Kendor Build Day, Nov 2026 · rank 1 of 45"],["Published paper, first author: AirSwipe","IJRPR Vol. 5, Issue 3, March 2024, pp. 225–231"],["AWS Academy Graduate, Cloud Foundations","AWS Academy, Mar 2026"],["Data Visualisation: Empowering Business with Effective Insights","Tata, via Forage, May 2026"],["Quantitative Research Job Simulation","JPMorgan Chase & Co., via Forage, May 2026"]];
 /* ===== END OF EDITABLE PART ===== */
 const $=id=>document.getElementById(id),e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 $("facts").innerHTML=FACTS.map(f=>"<dt>"+e(f[0])+"</dt><dd>"+e(f[1])+"</dd>").join("");
@@ -127,10 +127,12 @@ function prog(){const h=document.documentElement,p=Math.min(100,Math.round(h.scr
 addEventListener("scroll",prog,{passive:true});prog();
 
 $("url").textContent="Loading portfolio…";setTimeout(()=>{$("url").textContent="priyal23.vercel.app"},1100);
+function copyMail(){const t="priyalshinkar23@gmail.com",ok=m=>{$("ok").textContent=m+t},fb=()=>{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;opacity:0;top:0;left:0";$("dl").appendChild(a);a.select();a.setSelectionRange(0,99);let g=false;try{g=document.execCommand("copy")}catch(x){}a.remove();ok(g?"Email copied: ":"My email: ")};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>ok("Email copied: "),fb)}else fb()}
+$("yes").addEventListener("click",copyMail);
 $("hb").onclick=()=>$("dl").showModal();$("cx").onclick=()=>$("dl").close();
 $("dl").addEventListener("click",ev=>{if(ev.target===$("dl"))$("dl").close()});
 let n=0;const no=$("no");
-const run=()=>{if(n>=3)return;n++;if(n===3){no.textContent="Fine, Yes";no.style.transform="none";no.onclick=()=>{location.href="mailto:priyalshinkar23@gmail.com?subject=Hello%20Priyal"};return}no.style.transform="translate("+(Math.random()*140-70)+"px,"+(Math.random()*24-12)+"px)"};
+const run=()=>{if(n>=3)return;n++;if(n===3){no.textContent="Fine, Yes";no.style.transform="none";no.onclick=()=>{copyMail();location.href="mailto:priyalshinkar23@gmail.com?subject=Hello%20Priyal"};return}no.style.transform="translate("+(Math.random()*140-70)+"px,"+(Math.random()*24-12)+"px)"};
 no.onclick=run;no.addEventListener("mouseenter",run);no.addEventListener("touchstart",e=>{if(n<3){e.preventDefault();run()}},{passive:false});
 </script>
 </body>
