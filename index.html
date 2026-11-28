@@ -128,11 +128,12 @@ addEventListener("scroll",prog,{passive:true});prog();
 
 $("url").textContent="Loading portfolio…";setTimeout(()=>{$("url").textContent="priyal23.vercel.app"},1100);
 function copyMail(){const t="priyalshinkar23@gmail.com",ok=m=>{$("ok").textContent=m+t},fb=()=>{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;opacity:0;top:0;left:0";$("dl").appendChild(a);a.select();a.setSelectionRange(0,99);let g=false;try{g=document.execCommand("copy")}catch(x){}a.remove();ok(g?"Email copied: ":"My email: ")};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>ok("Email copied: "),fb)}else fb()}
-$("yes").addEventListener("click",copyMail);
+function goMail(e){copyMail();const d=matchMedia("(pointer:fine)").matches&&!/Android|iPhone|iPad/i.test(navigator.userAgent);if(d){if(e)e.preventDefault();window.open("https://mail.google.com/mail/?view=cm&fs=1&to=priyalshinkar23@gmail.com&su=Hello%20Priyal","_blank")}else if(!e){location.href="mailto:priyalshinkar23@gmail.com?subject=Hello%20Priyal"}}
+$("yes").addEventListener("click",goMail);
 $("hb").onclick=()=>$("dl").showModal();$("cx").onclick=()=>$("dl").close();
 $("dl").addEventListener("click",ev=>{if(ev.target===$("dl"))$("dl").close()});
 let n=0;const no=$("no");
-const run=()=>{if(n>=3)return;n++;if(n===3){no.textContent="Fine, Yes";no.style.transform="none";no.onclick=()=>{copyMail();location.href="mailto:priyalshinkar23@gmail.com?subject=Hello%20Priyal"};return}no.style.transform="translate("+(Math.random()*140-70)+"px,"+(Math.random()*24-12)+"px)"};
+const run=()=>{if(n>=3)return;n++;if(n===3){no.textContent="Fine, Yes";no.style.transform="none";no.onclick=()=>goMail();return}no.style.transform="translate("+(Math.random()*140-70)+"px,"+(Math.random()*24-12)+"px)"};
 no.onclick=run;no.addEventListener("mouseenter",run);no.addEventListener("touchstart",e=>{if(n<3){e.preventDefault();run()}},{passive:false});
 </script>
 </body>
